@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công cụ Bốc thăm Chủ đề</title>
+    <style>
+        /* CSS để làm đẹp giao diện - Bạn có thể tùy chỉnh thêm */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+            background-color: #f0f2f5;
+        }
+        .container {
+            width: 80%;
+            max-width: 800px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 40px;
+        }
+        .control-panel {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .topic-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            min-height: 150px;
+            text-align: left;
+        }
+        .topic-box p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        #start-button {
+            background-color: #007bff;
+            color: white;
+        }
+        #start-button:hover {
+            background-color: #0056b3;
+        }
+        #reset-button {
+            background-color: #6c757d;
+            color: white;
+        }
+        #reset-button:hover {
+            background-color: #5a6268;
+        }
+        select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+        .vietnamese {
+            font-weight: bold;
+            color: #333;
+        }
+        .japanese {
+            color: #555;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>会話 スピーチ (Hội thoại & Phát biểu)</h1>
+
+        <div class="control-panel">
+            <select id="topic-set-select">
+                <option value="test_set">Test 4-12</option>
+                <option value="basic_set">Chủ đề Cơ bản</option>
+                <option value="advanced_set">Chủ đề Nâng cao</option>
+            </select>
+            <button id="start-button" onclick="startDrawing()">開始 (Bắt đầu)</button>
+            <button id="reset-button" onclick="resetDisplay()">リセット (Thiết lập lại)</button>
+        </div>
+
+        <div id="topic-display" class="topic-box">
+            <p>Nhấn "Bắt đầu" để bốc thăm chủ đề.</p>
+        </div>
+    </div>
+
+    <script>
+        // Danh sách Chủ đề của bạn (dữ liệu mẫu)
+        const allTopics = {
+            "test_set": [
+                {
+                    vi: "Hãy kể lại một lần bạn đi du lịch (đã đi đâu, đi với ai, làm gì...?)",
+                    jp: "旅行に行ったことについて、話してください。"
+                },
+                {
+                    vi: "Món ăn yêu thích của bạn là gì? Hãy mô tả cách làm món đó.",
+                    jp: "好きな食べ物は何ですか。作り方を説明してください。"
+                },
+                {
+                    vi: "Chia động từ: たべます, のみます, おきます, きます sang thể -て",
+                    jp: "動詞を -て 形にしてください。"
+                }
+            ],
+            "basic_set": [
+                { vi: "Giới thiệu về bản thân.", jp: "自己紹介をしてください。" },
+                { vi: "Kể về gia đình bạn.", jp: "ご家族について話してください。" }
+            ],
+            "advanced_set": [
+                { vi: "Bàn luận về ảnh hưởng của AI đối với công việc.", jp: "AIが仕事に与える影響について話し合ってください。" },
+                { vi: "Phân tích một bộ phim hoặc cuốn sách bạn yêu thích.", jp: "お気に入りの映画や本を分析してください。" }
+            ]
+        };
+
+        function startDrawing() {
+            const selectElement = document.getElementById('topic-set-select');
+            const selectedSetKey = selectElement.value;
+            const currentTopics = allTopics[selectedSetKey];
+            const displayBox = document.getElementById('topic-display');
+
+            if (!currentTopics || currentTopics.length === 0) {
+                displayBox.innerHTML = '<p style="color: red;">Không có chủ đề nào trong bộ này!</p>';
+                return;
+            }
+
+            // 1. Chọn ngẫu nhiên một chủ đề
+            const randomIndex = Math.floor(Math.random() * currentTopics.length);
+            const selectedTopic = currentTopics[randomIndex];
+
+            // 2. Hiển thị kết quả (giống như hình ảnh mẫu)
+            displayBox.innerHTML = `
+                <p class="vietnamese">Tiếng Việt: ${selectedTopic.vi}</p>
+                <p class="japanese">日本語: ${selectedTopic.jp}</p>
+            `;
+        }
+
+        function resetDisplay() {
+            const displayBox = document.getElementById('topic-display');
+            displayBox.innerHTML = '<p>Nhấn "Bắt đầu" để bốc thăm chủ đề.</p>';
+        }
+
+    </script>
+</body>
+</html>
